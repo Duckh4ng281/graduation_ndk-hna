@@ -75,6 +75,33 @@
   .footer-school { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.4); font-weight:500; }
   .seal-dot { width:8px; height:8px; border-radius:50%; background:var(--gold); display:inline-block; }
 
+  .music-player{
+      margin-top:20px;
+  }
+
+  .music-btn{
+      background: transparent;
+      border: 2px solid var(--gold);
+      color: var(--navy-mid);
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+  }
+
+  .music-btn:hover{
+      background: var(--gold);
+      color: white;
+      transform: translateY(-2px);
+  }
+
+  .music-btn.playing{
+      background: var(--gold);
+      color: white;
+  }
   @media (max-width:560px) {
     .card-header, .card-body { padding:36px 24px 32px; }
     .card-footer { padding:20px 24px; }
@@ -86,8 +113,10 @@
   }
 </style>
 </head>
+
 <body>
-<audio id="bgMusic" autoplay loop>
+
+<audio id="bgMusic" loop>
     <source src="music/graduation.mp3" type="audio/mpeg">
 </audio>
 <div class="page-wrap">
@@ -132,6 +161,12 @@
               <polygon points="8,1 15,5 15,11 8,15 1,11 1,5" fill="none" stroke="#002868" stroke-width="1.2" stroke-linejoin="round"/>
             </svg>
             <span class="degree-badge-text">Cử nhân Mạng máy tính và Truyền thông dữ liệu</span>
+          </div>
+
+          <div class="music-player">
+              <button id="musicBtn" class="music-btn">
+                  🎵
+              </button>
           </div>
         </div>
       </div>
@@ -187,7 +222,7 @@
             </div>
             Liên hệ
           </div>
-          <div class="info-value">0367 072 814</div>
+          <div class="info-value">0389 863 837</div>
           <div class="info-sub">Số điện thoại</div>
         </div>
       </div>
@@ -229,6 +264,28 @@
   }
   updateCountdown();
   setInterval(updateCountdown, 1000);
+  const music = document.getElementById("bgMusic");
+  const musicBtn = document.getElementById("musicBtn");
+
+  let isPlaying = false;
+
+  musicBtn.addEventListener("click", async () => {
+      if (!isPlaying) {
+          try {
+              await music.play();
+              musicBtn.textContent = "⏸";
+              musicBtn.classList.add("playing");
+              isPlaying = true;
+          } catch (err) {
+              console.error(err);
+          }
+      } else {
+          music.pause();
+          musicBtn.textContent = "🎵";
+          musicBtn.classList.remove("playing");
+          isPlaying = false;
+      }
+  });
 </script>
 </body>
 </html>
